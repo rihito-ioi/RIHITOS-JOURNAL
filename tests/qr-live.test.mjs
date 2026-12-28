@@ -6,7 +6,7 @@ const JL = vm.runInContext("JL", ctx), QL = vm.runInContext("QRLive", ctx);
 const light = css => { const c = /#/.test(css) ? css.match(/\w\w/g).map(x => parseInt(x, 16)) : css.match(/\d+/g).map(Number); return c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0); };
 
 test("flat, the picture is the code itself with its margin, and the contrast stays above 6 to 1", () => {
-  for (const [url, shape] of [["https://ali-ioi.github.io/RIHITOS-JOURNAL/", "drone"], ["https://github.com/ALI-IOI/RIHITOS-JOURNAL-IOI", "ioi"], ["https://ali-ioi.github.io/", "book"], ["https://ali-ioi.github.io/INFINITE-APPROXIMATION/", "snake"]]) {
+  for (const [url, shape] of [["https://rihito-ioi.github.io/RIHITOS-JOURNAL/", "drone"], ["https://github.com/rihito-ioi/RIHITOS-JOURNAL-IOI", "ioi"], ["https://rihito-ioi.github.io/", "book"], ["https://rihito-ioi.github.io/INFINITE-APPROXIMATION/", "snake"]]) {
     const M = JL.qr(url), n = M.length, s = QL.scene(M, shape), px = 4;
     for (let t = 0; t <= s.flat; t += .1) {
       const grid = Array.from({ length: n + 8 }, () => new Array(n + 8).fill(0)); let plate, first = true;
@@ -16,7 +16,7 @@ test("flat, the picture is the code itself with its margin, and the contrast sta
   }
 });
 test("it ends where it began, stays inside its plate, and is flat for more than half of the time", () => {
-  for (const shape of ["drone", "ioi", "book", "snake"]) { const M = JL.qr("https://github.com/ALI-IOI/RIHITOS-JOURNAL-IOI"), s = QL.scene(M, shape); assert.ok(s.flat / s.length > .5);
+  for (const shape of ["drone", "ioi", "book", "snake"]) { const M = JL.qr("https://github.com/rihito-ioi/RIHITOS-JOURNAL-IOI"), s = QL.scene(M, shape); assert.ok(s.flat / s.length > .5);
     const a = s.at(0).cubes, b = s.at(s.length - 1e-6).cubes; a.forEach((c, i) => assert.ok(Math.hypot(c.x - b[i].x, c.y - b[i].y, b[i].z) < .01));
     for (let t = 0; t < s.length; t += .05) for (const c of s.at(t).cubes) assert.ok(Math.hypot(c.x, c.z) < (M.length + 8) * .72 && Number.isFinite(c.y)); }
 });
