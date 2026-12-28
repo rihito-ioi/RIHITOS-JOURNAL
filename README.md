@@ -4,7 +4,7 @@
 
 | Where | Link |
 |---|---|
-| **Live site** | [ali-ioi.github.io/RIHITOS-JOURNAL](https://ali-ioi.github.io/RIHITOS-JOURNAL/) |
+| **Live site** | [rihito-ioi.github.io/RIHITOS-JOURNAL](https://rihito-ioi.github.io/RIHITOS-JOURNAL/) |
 | On this computer | Open `index.html` in this folder |
 
 My Flight Path 2029 tracker: Arduino → ESP32 → ROS 2 → drones → a research Masters.
